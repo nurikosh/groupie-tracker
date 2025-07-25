@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/static/error.css">
+    <title>Error {{.StatusCode}}</title>
+</head>
+<body>
+    <div class="background">
+        <div class="palm-tree one">
+        <div class="palm-frond"></div>
+        <div class="divet first"></div>
+        <div class="divet second"></div>
+        </div>
+        <div class="palm-tree two">
+            <div class="palm-frond"></div>
+            <div class="divet first"></div>
+            <div class="divet second"></div>
+        </div>
+        <div class="palm-tree three">
+            <div class="palm-frond"></div>
+            <div class="divet first"></div>
+            <div class="divet second"></div>
+        </div>
+        <div class="palm-tree four">
+            <div class="palm-frond"></div>
+            <div class="divet first"></div>
+            <div class="divet second"></div>
+        </div>
+        <div class="parasol"></div>
+        <div class="pool"></div>
+        <div class="flip-flop"></div>
+        <div class="flip-flop" id="second-flip-flop"></div>
+        <div class="chair"></div>
+        <div class="pool"></div>
+        <div class="inner-tube"></div>
+    </div>
+    <div class="content">
+        <div class="sign">
+            <h2>
+                {{ .StatusCode}}
+            </h2>
+            <h3>
+                {{.ErrMes}}
+            </h3>
+            <div class="button-wrapper">
+                <a href="/" >Return to Homepage</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
