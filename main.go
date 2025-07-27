@@ -1,7 +1,7 @@
 package main
 
 import (
-	"groupie-tracker/handlers"
+	"groupie-tracker/internal/handlers"
 	"net/http"
 )
 
