@@ -23,3 +23,8 @@ type Relation struct {
 	ID             int                 `json:"id"`
 	DatesLocations map[string][]string `json:"datesLocations"`
 }
+
+func (a Artists) GetID() int  { return a.ID }
+func (d Date) GetID() int     { return d.ID }
+func (l Location) GetID() int { return l.ID }
+func (r Relation) GetID() int { return r.ID }

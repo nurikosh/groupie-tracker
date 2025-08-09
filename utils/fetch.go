@@ -85,3 +85,23 @@ func FetchRelation() ([]data.Relation, error) {
 	}
 	return wrapper.Index, nil
 }
+
+type HasID interface {
+	GetID() int
+}
+
+func FetchID[T HasID](id string, fetchType func() ([]T, error)) (T, int, error) {
+	var empty T
+	jsons, err := fetchType()
+	if err != nil {
+		return empty, http.StatusInternalServerError, err
+	}
+
+	for _, data := range jsons {
+		if fmt.Sprintf("%d", data.GetID()) == id {
+			return data, http.StatusOK, nil
+		}
+	}
+
+	return empty, http.StatusBadRequest, fmt.Errorf("400: Bad Request")
+}
