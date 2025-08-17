@@ -3,6 +3,8 @@ package handlers
 import (
 	"html/template"
 	"net/http"
+
+	"groupie-tracker/utils"
 )
 
 func HomeHandler(w http.ResponseWriter, r *http.Request) {
@@ -20,11 +22,19 @@ func HomeHandler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	err = tmp.Execute(w, nil)
+	artists, err := utils.FetchArtist()
+	if err != nil {
+		ErrorRenderPage(w, "Internal server error", http.StatusInternalServerError)
+	}
+
+	err = tmp.Execute(w, artists)
 	if err != nil {
 		ErrorRenderPage(w, "Internal server error", http.StatusInternalServerError)
 		return
 	}
+}
+
+func ArtistHandler(w http.ResponseWriter, r *http.Request) {
 }
 
 func ErrorRenderPage(w http.ResponseWriter, errMes string, statusCode int) {
