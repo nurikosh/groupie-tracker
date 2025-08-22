@@ -3,7 +3,9 @@ package handlers
 import (
 	"html/template"
 	"net/http"
+	"sync"
 
+	"groupie-tracker/data"
 	"groupie-tracker/utils"
 )
 
@@ -35,6 +37,18 @@ func HomeHandler(w http.ResponseWriter, r *http.Request) {
 }
 
 func ArtistHandler(w http.ResponseWriter, r *http.Request) {
+	id := r.URL.Query().Get("id")
+	if id == "" {
+		ErrorRenderPage(w, "400: Bad Request", http.StatusNotFound)
+		return
+	}
+
+	var wg sync.WaitGroup
+
+	var artist data.Artists
+	var relation data.Relation
+	var artistDates data.Date
+	var artistLocations data.Location
 }
 
 func ErrorRenderPage(w http.ResponseWriter, errMes string, statusCode int) {
@@ -59,7 +73,4 @@ func ErrorRenderPage(w http.ResponseWriter, errMes string, statusCode int) {
 		ErrorRenderPage(w, "Internal server error", http.StatusInternalServerError)
 		return
 	}
-}
-
-func ArtistHandler(w http.ResponseWriter, r *http.Request) {
 }
