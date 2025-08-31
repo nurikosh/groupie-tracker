@@ -1,0 +1,161 @@
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    margin: 0;
+    background: #f8f9fa;
+}
+
+
+header .hero-background {
+    background: #222;
+    color: #fff;
+    padding: 2rem 0;
+    text-align: center;
+}
+
+/* ===========================
+   Artist Detail Container
+   =========================== */
+.artist-detail-container {
+    max-width: 900px;
+    margin: 2.5rem auto;
+    padding: 2rem;
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+}
+
+/* ===========================
+   Artist Card Layout
+   =========================== */
+.artist-detail-card {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2.5rem;
+    align-items: flex-start;
+}
+
+/* ===========================
+   Image Styles
+   =========================== */
+.artist-detail-image-wrapper {
+    flex: 1 1 260px;
+    max-width: 320px;
+    background: #f0f0f0;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.artist-detail-image {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+/* ===========================
+   Info Section
+   =========================== */
+.artist-detail-info {
+    flex: 2 1 340px;
+    min-width: 260px;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.artist-detail-info h2 {
+    margin: 0 0 0.5rem 0;
+    font-size: 2rem;
+    color: #222;
+    letter-spacing: 1px;
+}
+
+.artist-meta-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem 2.5rem;
+    background: #f8f8fa;
+    border-radius: 10px;
+    padding: 1.2rem 1.5rem;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+}
+
+.artist-meta-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.7rem;
+    min-width: 140px;
+}
+
+.artist-meta-label {
+    font-weight: 600;
+    color: #555;
+    font-size: 1rem;
+    min-width: 90px;
+}
+
+.artist-meta-value {
+    color: #222;
+    font-size: 1rem;
+    word-break: break-word;
+}
+
+.artist-detail-info ul {
+    margin: 0.5rem 0 0 0;
+    padding-left: 1.2rem;
+}
+
+.artist-detail-info li {
+    margin-bottom: 0.2rem;
+    font-size: 1rem;
+    color: #333;
+}
+
+/* ===========================
+   Back Link
+   =========================== */
+.back-link {
+    display: inline-block;
+    margin-top: 2.5rem;
+    color: #0078d7;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s;
+    font-size: 1.05rem;
+    margin-right: 0; /* Remove the huge margin */
+}
+
+.back-link:hover {
+    color: #005fa3;
+    text-decoration: underline;
+}
+
+/* Optional: Add styles for extra info grid if you use it */
+.artist-extra-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.grid-item {
+    background: #f8f8fa;
+    border-radius: 10px;
+    padding: 1.2rem 1.5rem;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+}
+
+.concert-list {
+    margin-top: 1rem;
+}
+
+.concert-location h3 {
+    margin: 0.5rem 0 0.2rem 0;
+    font-size: 1.1rem;
+    color: #333;
+}
